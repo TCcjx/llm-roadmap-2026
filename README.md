@@ -85,6 +85,7 @@ llm-roadmap-2026/
 ├── llm_study.md               ← 早期的 9 条极简大纲（作为速览保留）
 │
 ├── scripts/check_links.sh     ← 死链体检（四级判定）
+├── scripts/check_versions.sh  ← 版本核对（PyPI/npm 最新版 + 发版日，季度刷新用）
 └── .github/workflows/link-check.yml  ← 季度定时体检 + 自动开 Issue
 ```
 
@@ -139,7 +140,7 @@ llm-roadmap-2026/
 
 | 文件 | 内容 | 前置 |
 |---|---|---|
-| [00-新手起点.md](00-新手起点.md) | **从这里开始**：三个自测、环境准备（Windows/宏/本地）、硬件分档、国内替代方案、14 天路径、术语最小集、零成本实验 | 无 |
+| [00-新手起点.md](00-新手起点.md) | **从这里开始**：三个自测、环境准备（Windows / Mac / 本地）、硬件分档、国内替代方案、14 天路径、术语最小集、零成本实验 | 无 |
 | [数学与工程基础.md](数学与工程基础.md) | 12 条“够用线”：线代/概率/信息论/精度 + Git/测试/日志/Docker/Linux；含 8 道自检（答案折叠） | 无（建议在 01 之前按需查） |
 | [01-基础原理.md](01-基础原理.md) | Transformer 细节、位置编码、归一化、注意力变体、MoE、Tokenizer、解码与采样、Scaling Law、从零实现 | 会 PyTorch |
 | [02-工程与推理部署.md](02-工程与推理部署.md) | 服务框架与网关、推理引擎、显存/吞吐估算、量化、投机解码、并行策略、向量库、上下文工程、知识图谱 | 能调 API + 一台 Linux/NVIDIA 机器 |
@@ -163,7 +164,7 @@ llm-roadmap-2026/
 2. **不删只移**：过期条目移到 🔴 归档区，保留原因（"被 X 取代"）。
 3. **每条滚动层内容必须带核对日期**，格式：`（核对 2026-11）`。
 4. **论文优先用 arXiv `abs` 永久链接**，不要用 html 版快照（`arxiv.org/html/xxxx` 会随版本变化失效）。
-5. **模型/工具条目请附 PyPI 或官方 changelog 证据**："过时"不是靠印象判断的（例：`torchtune` 停更、`AutoGen` 放缓都是查 PyPI 发现的）。
+5. **模型/工具条目请附 PyPI 或官方 changelog 证据**："过时"不是靠印象判断的（例：`torchtune` 停更、`AutoGen` 放缓都是查 PyPI 发现的）。批量核对用 `bash scripts/check_versions.sh`，一次列出正文涉及的所有包的最新版本、发版日与"距今天数"。
 
 ### 自动化体检（已接入 CI）
 
@@ -172,6 +173,7 @@ llm-roadmap-2026/
 | `.github/workflows/link-check.yml` | 每季度（1/4/7/10 月 1 号） | 跑全量链接体检，失败自动开 `link-rot` Issue；恢复后自动关闭 |
 | 同上 | 改动 `*.md` 的 PR | 跑体检，结果写进 Job Summary（不阻塞合并） |
 | 手动 | `workflow_dispatch` | 随时可跑 |
+| `scripts/check_versions.sh` | 手动（季度刷新时） | 打印框架/工具的最新版本与最近发版日，供对照正文版本号 |
 
 本地跑：
 

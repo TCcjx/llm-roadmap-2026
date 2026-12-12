@@ -136,7 +136,7 @@ Query → 改写/扩展 → 检索(向量+BM25 混合) → Rerank → 压缩 →
 | **CRAG** | 加一个**轻量检索评估器**作为决策节点：检索差就走 web 搜索或改写 query | [论文](https://arxiv.org/abs/2401.15884) ｜ [解读](https://medium.com/@sulbha.jindal/corrective-retrieval-augmented-generation-crag-paper-review-2bf9fe0f3b31) |
 | **Adaptive-RAG** | 按问题复杂度在"不检索/单步检索/多步检索"间路由 | [论文](https://arxiv.org/abs/2403.14403) |
 | **自适应检索** | 让模型学"何时检索" | [2504.05312](https://arxiv.org/abs/2504.05312) |
-| **Graph RAG** | 实体关系图 + 社区摘要，解决全局性问题 | [中文文档](https://msdocs.cn/graphrag/) ｜ 详见 [02 §7](02-工程与推理部署.md#7-知识图谱原仓库此处为空已补全) |
+| **Graph RAG** | 实体关系图 + 社区摘要，解决全局性问题 | [中文文档](https://msdocs.cn/graphrag/) ｜ 详见 [02 §7](02-工程与推理部署.md#7-知识图谱) |
 | **Reasoning RAG** | 用推理过程驱动多轮检索 | [2506.10408](https://arxiv.org/abs/2506.10408) |
 
 **工程结论**：先做扎实的混合检索 + rerank，再考虑这些"花活"。CRAG 的检索评估器是**性价比最高**的一个（一个小的分类调用就能挡掉大量坏检索）。
@@ -326,7 +326,7 @@ Query → 改写/扩展 → 检索(向量+BM25 混合) → Rerank → 压缩 →
 | **AutoGen** | 多智能体老牌项目 | 维护已有代码 | ⚠️ 已停滞（PyPI 停在 0.7.5 / 2025-09-30，14 个月无新版），新项目请用 Agent Framework |
 | **Dify / n8n** | 低代码 | 原型、内部工具、非工程同学使用 | 活跃 |
 
-> 版本自己查，别信文档：`curl -s https://pypi.org/pypi/langgraph/json | jq -r '.info.version'`（换包名即可，`releases` 里带 `upload_time`，能看"多久没更新"）。**判断"是否活跃"只看最近一次发版时间，不看 star 数。**
+> 版本自己查，别信文档：`curl -s https://pypi.org/pypi/langgraph/json | jq -r '.info.version'`（换包名即可，`releases` 里带 `upload_time`，能看"多久没更新"）；要一次核全部，跑仓库里的 `bash scripts/check_versions.sh`。**判断"是否活跃"只看最近一次发版时间，不看 star 数。**
 
 **别做的事**：为了"用上框架"而引入框架。一个 300 行的自研状态机往往比一堆抽象更好维护。
 

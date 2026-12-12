@@ -54,6 +54,7 @@ git commit -m "docs(03): 补充 Agent Skills 与 code-mode"
 ## 校对基准
 
 - **日期基准**：每次改动请顺便看一眼页面顶部的核对日期，如果超过一个季度，把 🟡 条目顺手核一遍
+- **版本别靠记忆**：改框架/工具版本前先跑 `bash scripts/check_versions.sh`（PyPI/npm 实查最新版与发版日），它会把"一年没发版"的包标出来
 - **模型型号**：以官方 changelog 为准（DeepSeek 看 API Docs 的 Change Log，其他看官方 blog）
 - **不要凭印象断言"最新"**：请附链接与日期
 
