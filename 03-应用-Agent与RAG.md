@@ -289,14 +289,15 @@ Query → 改写/扩展 → 检索(向量+BM25 混合) → Rerank → 压缩 →
 - [MCP 生态导航](https://mcpmarket.cn/) 🟡
 - [MCP 概览（Descope）](https://www.descope.com/learn/post/mcp) 🟢
 
-**2026 协议层必知（2026-07-28 规范，核对 2026-11-13）**
+**2026 协议层必知（当前版本 2026-07-28，核对 2026-12-12；版本页明示 `2026-07-28` 为 current，`2025-11-25` 及更早为 Final）**
 
 - **无状态协议核心**：服务端不再依赖会话粘滞，水平扩展变简单
 - **Multi Round-Trip Requests**：一次调用内可多次往返（多轮确认/交互）
 - **Tasks / MCP Apps / Extensions 框架**：长任务、UI 型能力、可插拔扩展成为一等公民
 - **可缓存的 list 结果 + header 路由**：降低列表类调用开销
 - **授权加固**：Enterprise-Managed Authorization（零接触 OAuth，组织级集中开通，2026-06 稳定）
-- **发布节奏固定化**（2026-11-11）、**弃用策略正式化**
+- **发布节奏固定化**（2026-11-11）、**弃用策略正式化**（Deprecated 特性在规范里至少保留 12 个月，紧急移除例外 90 天）
+- **SDK 侧**：官方 Python SDK `mcp` 包已到 `2.x`（PyPI `2.3.0`，2026-10-02），按 `protocolVersion` 逐请求协商，`server/discover` 是新的能力发现入口——**写 server 时别再照 2025 年的 `initialize` 握手教程抄**
 
 **安全**：MCP 已成为主要攻击面之一，必读 [Auditing MCP Servers for Over-Privileged Tool Capabilities (2603.21641)](https://arxiv.org/abs/2603.21641)、[SMCP: Secure MCP (2602.01129)](https://arxiv.org/abs/2602.01129)
 
@@ -311,19 +312,21 @@ Query → 改写/扩展 → 检索(向量+BM25 混合) → Rerank → 压缩 →
 
 ## 5. 框架选型
 
-| 框架 | 定位 | 什么时候选 | 状态（2026-11） |
+| 框架 | 定位 | 什么时候选 | 状态（PyPI 实查 2026-12-12） |
 |---|---|---|---|
-| **LangGraph** | 有状态的图式编排，循环/分支/人工介入 | 需要复杂控制流、可恢复执行 | 活跃（v1.2.x） |
-| **LlamaIndex** | 数据与检索为中心 | RAG 为主 | 活跃 |
-| **Haystack** | 生产级 pipeline | 企业搜索、可维护性优先 | 活跃 |
-| **DSPy** | **声明式编程**：你写“输入输出契约”，让框架优化 prompt/few-shot | 想摆脱手调 prompt；有评测集可自动优化 | 活跃（v3.x）—— **2026 年最容易被忽略的真东西** |
-| **Pydantic AI** | 类型安全 | 强 schema 约束 | 活跃（v2.x） |
-| **Agno** | 轻量 agent + 内置记忆/知识 | 想少写样板代码 | 活跃（v3.x） |
+| **LangGraph** | 有状态的图式编排，循环/分支/人工介入 | 需要复杂控制流、可恢复执行 | 活跃（v1.3.x） |
+| **LlamaIndex** | 数据与检索为中心 | RAG 为主 | 活跃（v0.14.x） |
+| **Haystack** | 生产级 pipeline | 企业搜索、可维护性优先 | 活跃（v3.6） |
+| **DSPy** | **声明式编程**：你写“输入输出契约”，让框架优化 prompt/few-shot | 想摆脱手调 prompt；有评测集可自动优化 | 活跃（v3.5）—— **2026 年最容易被忽略的真东西** |
+| **Pydantic AI** | 类型安全 | 强 schema 约束 | 活跃（v2.81） |
+| **Agno** | 轻量 agent + 内置记忆/知识 | 想少写样板代码 | 活跃（v3.3） |
 | **smolagents** | 极简、代码即动作 | 学习与轻量场景 | 活跃 |
-| **CrewAI** | 角色化多智能体 | 概念验证 | 活跃 |
-| **Microsoft Agent Framework** | 替代 AutoGen 的新一代 SDK | 需要微软生态 / Semantic Kernel 兼容 | 新项目选它 |
-| **AutoGen** | 多智能体老牌项目 | 维护已有代码 | ⚠️ 已放缓（PyPI 最后发布 2025-09），新项目请用 Agent Framework |
+| **CrewAI** | 角色化多智能体 | 概念验证 | 活跃（v1.15） |
+| **Microsoft Agent Framework** | 替代 AutoGen 的新一代 SDK | 需要微软生态 / Semantic Kernel 兼容 | 活跃（v1.27，2026-12-08 发版）—— 新项目选它 |
+| **AutoGen** | 多智能体老牌项目 | 维护已有代码 | ⚠️ 已停滞（PyPI 停在 0.7.5 / 2025-09-30，14 个月无新版），新项目请用 Agent Framework |
 | **Dify / n8n** | 低代码 | 原型、内部工具、非工程同学使用 | 活跃 |
+
+> 版本自己查，别信文档：`curl -s https://pypi.org/pypi/langgraph/json | jq -r '.info.version'`（换包名即可，`releases` 里带 `upload_time`，能看"多久没更新"）。**判断"是否活跃"只看最近一次发版时间，不看 star 数。**
 
 **别做的事**：为了"用上框架"而引入框架。一个 300 行的自研状态机往往比一堆抽象更好维护。
 
