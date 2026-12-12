@@ -29,6 +29,7 @@ jobs:
           RETRIES: 2
           PARALLEL: 8
           REPORT: link-report.md
+          EXCLUDE: 'attacker\.example'   # 正文里的注入攻击示例域名，非真实资料链接
         run: bash scripts/check_links.sh
 
       - name: Upload report

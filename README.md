@@ -1,6 +1,6 @@
 # LLM Roadmap 2026 · 大模型学习路线
 
-[![last-checked](https://img.shields.io/badge/last%20checked-2026--11--13-brightgreen)](README.md)
+[![last-checked](https://img.shields.io/badge/last%20checked-2026--12--12-brightgreen)](README.md)
 [![freshness](https://img.shields.io/badge/%F0%9F%9F%A2%20stable%20%2F%20%F0%9F%9F%A1%20rolling%20%2F%20%F0%9F%94%B4%20archived-blueviolet)](#二资料新鲜度分级重要)
 [![link-check](https://img.shields.io/badge/link--check-quarterly%20CI-informational)](.github/workflows/link-check.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -11,7 +11,7 @@ Sharing a suggested AI learning roadmap, for reference only. Additions and sugge
 
 大模型（LLM）学习路线与资料索引：从**原理 → 工程 → 应用 → 评测 → 训练 → 生态**，每个阶段给出目标、必须掌握的要点、动手清单、自检问题、精选资料。
 
-> 最后整轮核对：**2026-11-13**（arXiv 论文 ID、GitHub 仓库、官方文档站、PyPI 版本逐条验活）
+> 最后整轮核对：**2026-12-12**（模型版图/许可证/规格刷新 + 全量链接体检；上一轮 2026-11-13：arXiv 论文 ID、GitHub 仓库、官方文档站、PyPI 版本逐条验活）
 > 🚩 **新手从 [00](00-新手起点.md) 开始**；想先看“现在到哪一步了”再读 [07](07-2026动态与前沿.md)（有基础后再看）
 > 资料新鲜度分级见第二节。历史版本见 `git log`。
 
@@ -53,6 +53,7 @@ Sharing a suggested AI learning roadmap, for reference only. Additions and sugge
 | 🟡 **滚动层** | 模型清单、框架版本、工具教程、"年度最佳"类文章，**默认半年过期** | 开源模型列表、各类 best-of-2025 | 每季度刷新，标注核对日期 |
 | 🔴 **归档层** | 已被替代但保留溯源 | 旧版本模型、旧版 API 教程 | 不删，移入归档区 |
 
+**2026-12 更新说明**：开源模型清单刷新到 2026-12（GLM-5.3、ERNIE 5.5 Flash、Qwen3.8-2.4T-A95B 等），新增**许可证商用条款表**、**中文/垂直微调基座选型**、**规格横向对比表**；08 答案补齐到全部 44 题；链接体检脚本修复"假绿"缺陷。
 **2026-11 更新说明**：滚动层已刷新到 2026 年 —— 模型版图、架构共识、研究热点、术语、评测观全部更新，旧版本移入归档。
 - 2026 年的**范式变化**与**路线调整建议**：见 [07 动态与前沿](07-2026动态与前沿.md)
 - 2026 年的**开源模型清单**：见 [06 §5](06-多模态与生态.md#5-开源模型清单滚动层)
@@ -77,7 +78,7 @@ llm-roadmap-2026/
 ├── 06-多模态与生态.md         ┘
 │
 ├── 07-2026动态与前沿.md       ★ 时效层：七个范式变化 / 模型版图 / 研究热点 / 术语表
-├── 08-自检参考答案.md         ★ 答案：21 道关键题（先做后看）
+├── 08-自检参考答案.md         ★ 答案：44 道题全覆盖（01–06 共 39 题 + 项目库 5 题，先做后看）
 ├── 项目库与作品集.md          ★ 输出：28 个可验收项目 + 简历与面试
 │
 ├── 优质参考.md                ← 资料库：论文库 / 手撕代码 / 博客 / Awesome
@@ -149,7 +150,7 @@ llm-roadmap-2026/
 | [07-2026动态与前沿.md](07-2026动态与前沿.md) | **2026 必读（但不适合入门页）**：七个范式变化、模型版图、研究热点数据、必读论文、工程新增点、路线调整、术语表、MCP 协议演进 | 已动手过 |
 | [优质参考.md](优质参考.md) | 论文库、手撕代码、博客、社区、Awesome 列表 | — |
 | [llm_study.md](llm_study.md) | 早期 9 条极简大纲（保留原文，作为速览版清单） | — |
-| [08-自检参考答案.md](08-自检参考答案.md) | 各分册自检题的**参考答案要点**（先自己做，再对答案） | 做完练习后 |
+| [08-自检参考答案.md](08-自检参考答案.md) | 01–06 与项目库**全部 44 道自检题**的参考答案要点（先自己做，再对答案） | 做完练习后 |
 | [项目库与作品集.md](项目库与作品集.md) | **28 个可验收项目**（L1/L2/L3）+ 作品集结构 + 简历公式 + 面试三问 + 十个反模式 | 完成 00 后即可开始 |
 
 ---
@@ -206,7 +207,7 @@ REPORT=report.md bash scripts/check_links.sh
 
 | 项目 | 说明 |
 |---|---|
-| 原仓库 | [https://github.com/jx888-max/AI-Study](https://github.com/jx888-max/AI-Study) |
+| 原仓库 | [jx888-max/AI-Study](https://github.com/jx888-max/AI-Study) |
 | 原作者 | **Yi Xuan**（Copyright (c) 2025，见 [LICENSE](LICENSE)） |
 | 原许可证 | MIT |
 | 原始形式 | 单页 `README.md`（79 条链接）+ `优质参考.md`（48 条）+ `llm_study.md`（9 条大纲） |

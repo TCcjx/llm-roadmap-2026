@@ -359,7 +359,7 @@ Query → 改写/扩展 → 检索(向量+BM25 混合) → Rerank → 压缩 →
 | [Cursor](https://cursor.com/) | IDE | 编辑器形态的 agent |
 | [Antigravity](https://antigravity.google/) | 云端 IDE | Google 系，带 `/swarm` 并行子 agent |
 
-**用国产模型跑这些工具**：DeepSeek 官方提供了按工具划分的接入说明（Claude Code / Codex / OpenCode / OpenClaw / Qoder / CodeBuddy 等），大多数只需改 `base_url` 与 key —— 见 [DeepSeek Agent Integrations](https://api-docs.deepseek.com/guides/agent_integrations)。
+**用国产模型跑这些工具**：DeepSeek 官方提供了按工具划分的接入说明，大多数只需改 `base_url` 与 key。入口在 `quick_start/agent_integrations/` 下按工具分页（无总索引页），常用几页：[Claude Code](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/) ｜ [Codex](https://api-docs.deepseek.com/quick_start/agent_integrations/codex/) ｜ [OpenCode](https://api-docs.deepseek.com/quick_start/agent_integrations/opencode/) ｜ [OpenClaw](https://api-docs.deepseek.com/quick_start/agent_integrations/openclaw/) ｜ [Qoder](https://api-docs.deepseek.com/quick_start/agent_integrations/qoder/)（核对 2026-12-12；旧地址 `guides/agent_integrations` 已 404，勿再引用）。
 
 ### 6.3 新手用 coding agent 的正确姿势
 
@@ -414,7 +414,9 @@ Query → 改写/扩展 → 检索(向量+BM25 混合) → Rerank → 压缩 →
 - [ ] 把你自己的一段经验（如“如何做代码审阅”）封成一个 **Agent Skill**，在真实任务里试用
 - [ ] 用一个 Decision model 或小模型替代你的 LLM-judge，对比分数一致率与成本
 
-## 🔍 自检问题
+## 🔍 自检问题（Q14–Q20）
+
+> 参考答案见 [08 自检参考答案](08-自检参考答案.md)（先自己做，再对答案）。
 
 1. 什么情况下你会**建议客户不要用 RAG**？（提示：结构化查询、权限差异、实时性）
 2. 切分长度怎么定？为什么固定 512 token 通常是错的？

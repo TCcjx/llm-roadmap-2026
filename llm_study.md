@@ -1,7 +1,9 @@
+# LLM 学习极简大纲（速览版）
+
 1，Python，c++，ML/DL/NLP基础，DeepSeek-V4 系列（2026 主力，V4.1-Flash / V4-Pro）。
 
 2，Transformer（注意力机制，位置编码，层归一化，残差连接，激活函数），架构扩展（变体）。
-3，llm开发环境，应用框架（如Langgragh），部署与服务框架，LLMOps工具。
+3，llm开发环境，应用框架（如LangGraph），部署与服务框架，LLMOps工具。
 4，PE，Context工程，效果评测，Multi agent(内含rag)。
 5，工具增强推理（如mcp server），思维链，推理优化。
 6，预训练，数据准备与增强，领域约束特化，微调迭代，分布式训练，对齐。
